@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4624 · Network logon over NTLM · Evidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+:root{--bg:#09090b;--card:#111114;--card2:#16161a;--line:#24242a;--text:#e8e8ec;--dim:#8b8b96;--gold:#e6b84f;--red:#f43f5e;--redbg:#f43f5e12;--blue:#38bdf8;--bluebg:#38bdf812;--green:#4ade80;--greenbg:#4ade8012;--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(900px 500px at 15% -10%,#e6b84f14,transparent),radial-gradient(800px 500px at 110% 10%,#38bdf80f,transparent);color:var(--text);font:15.5px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:960px;margin:0 auto;padding:48px 22px 96px}
+.eyebrow{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.85}
+h1{font-weight:800;font-size:2.6rem;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.15}
+.lede{color:var(--dim);font-size:1.05rem;max-width:760px;margin:0}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;margin:20px 0}
+h2{display:flex;align-items:center;gap:10px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 16px}
+h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+h3{margin:0 0 10px;font-size:1rem}
+.mermaid{display:flex;justify-content:center;padding:8px 0}
+.mermaid svg rect{rx:14px;ry:14px}
+.mermaid svg .note{rx:10px;ry:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.split,.three{grid-template-columns:1fr}}
+.side{border-radius:16px;padding:20px 22px;border:1px solid}
+.side ul{margin:0;padding-left:18px}.side li{margin:6px 0}
+.pro{background:var(--greenbg);border-color:#4ade8040}.pro h3{color:var(--green)}
+.con{background:var(--redbg);border-color:#f43f5e40}.con h3{color:var(--red)}
+.chip{display:inline-block;font:600 12px 'JetBrains Mono',monospace;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:#0006;margin:2px 4px 2px 0}
+code{font:13px 'JetBrains Mono',monospace;background:#000;border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#e8e8ec}
+button{font:500 14px Inter,sans-serif;color:var(--text);background:#1d1d22;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--gold);color:var(--gold)}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid #e6b84f55}a:hover{border-color:var(--gold)}
+.dim{color:var(--dim)}
+/* header meta */
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta .chip{color:#e6b84f;border-color:#e6b84f55}
+.raw{font:12.5px/1.75 'JetBrains Mono',monospace;background:#050507;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px;white-space:pre-wrap;word-break:break-all;color:#a1a1aa}
+.raw mark{background:#e6b84f33;color:#fde68a;border-radius:4px;padding:0 2px}
+.tag{font:600 10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+/* anatomy */
+.fields{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{font:500 12.5px 'JetBrains Mono',monospace;color:#d4d4d8;background:#0c0c0f;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.fchip b{color:var(--gold);font-weight:600}
+.fchip.clue{border-color:#f43f5e66}.fchip.clue b{color:#fda4af}
+.fchip.pivot{border-color:#38bdf866}.fchip.pivot b{color:#7dd3fc}
+.fchip.on{background:#e6b84f1f;border-color:var(--gold)}
+.fpanel{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#0c0c0f;min-height:120px}
+.fpanel .fk{font:600 14px 'JetBrains Mono',monospace;color:var(--gold)}
+.fpanel .fv{font:13px 'JetBrains Mono',monospace;color:#e8e8ec;word-break:break-all}
+.fpanel dl{margin:8px 0 0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px}
+.fpanel dt{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.fpanel dd{margin:0}
+.legend{margin-top:10px;font-size:13px;color:var(--dim)}
+.legend span{margin-right:14px}
+/* PIB card */
+.pib{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#0c0c0f}
+.pib .tag{display:block;margin-bottom:6px;color:var(--gold)}
+.pib p{margin:0}
+/* blind spot */
+.blind{border-left:3px solid var(--red);padding:2px 0 2px 16px;margin:0 0 14px}
+.fill{border-left:3px solid var(--blue);padding:2px 0 2px 16px;margin:0}
+/* pivots */
+.pivots{margin:0;padding-left:20px}.pivots li{margin:8px 0}
+pre.kql{font:13px/1.65 'JetBrains Mono',monospace;background:#050507;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto;margin:10px 0 0;color:#e8e8ec;white-space:pre}
+.kqlbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.kqlbar button{padding:6px 14px;font-size:13px}
+/* toggle */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:#050507;gap:4px;margin-bottom:16px}
+.seg button{border:none;background:transparent;padding:8px 18px}
+.seg button.on.n{background:#4ade801f;color:var(--green)}
+.seg button.on.s{background:#f43f5e1f;color:var(--red)}
+.ctx{border-radius:16px;padding:18px 20px;border:1px solid}
+.ctx.n{background:var(--greenbg);border-color:#4ade8040}.ctx.s{background:var(--redbg);border-color:#f43f5e40}
+.ctx ul{margin:8px 0 0;padding-left:18px}.ctx li{margin:5px 0}
+.ctx .verdict{margin-top:12px;font-weight:600}
+.ctx.n .verdict{color:var(--green)}.ctx.s .verdict{color:var(--red)}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;background:#0c0c0f}
+.q .qq{font-weight:500;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.q .qa{display:none;color:var(--dim);margin:10px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+.q.open .qa{display:block}
+.q button{flex-shrink:0;padding:6px 14px;font-size:13px}
+</style></head><body><main>
+<div class="eyebrow">Evidence · Windows Security · 4624 type 3</div>
+<h1>4624 · Network logon over NTLM</h1>
+<p class="lede">File server FS01 says: <b>the domain account CORP\j.okafor logged on to me over the network</b> from 10.20.4.37 (calling itself WS-0147), using NTLM rather than Kerberos, at 14:32:07 UTC. That's all it says. Who was behind it, how the password got there and what happened next all need other logs.</p>
+<div class="meta"><span class="chip">Sensor: FS01 Security log (LSASS · Audit Logon)</span><span class="chip">Boundary: network → FS01 (SMB 445)</span><span class="chip" style="color:#8b8b96;border-color:#3a3a44">Example data: made-up hosts &amp; names</span></div>
+<div class="raw" id="raw"></div>
+
+<div class="card"><h2>Anatomy · click a field</h2>
+<div class="fields" id="fields"></div>
+<div class="fpanel" id="fpanel"></div>
+<div class="legend"><span><b style="color:#fda4af">●</b> clue field</span><span><b style="color:#7dd3fc">●</b> pivot key (join to other logs)</span><span><b style="color:var(--gold)">●</b> context</span></div>
+</div>
+
+<div class="card"><h2>Process · Identity · Boundary</h2>
+<div class="three">
+<div class="pib"><span class="tag">Identity (who)</span><p><code>CORP\j.okafor</code> (SID …-1107). An <b>account</b>, i.e. whoever held a working credential for it. Not proof of the human.</p></div>
+<div class="pib"><span class="tag">Process (what ran)</span><p>On FS01: the SMB server handed the login to <b>LSASS</b>, which created session <code>0x5A3F21C</code>. On the source host: <b>unknown</b>. <code>ProcessName=-</code>.</p></div>
+<div class="pib"><span class="tag">Boundary (who recorded it)</span><p>The <b>network → host</b> boundary of FS01, recorded by FS01's own Security log at the moment LSASS built the session. A destination-side sensor.</p></div>
+</div></div>
+
+<div class="card"><h2>Proves vs does NOT prove</h2>
+<div class="split">
+<div class="side pro"><h3>✔ This line proves</h3><ul><li>A valid credential for <b>CORP\j.okafor</b> was accepted by FS01 (the claim of FS01's log).</li><li>The connection came from <b>10.20.4.37</b>, port 51544, at <b>14:32:07 UTC</b>.</li><li>It was a <b>network</b> logon (type 3), not someone at FS01's console.</li><li><b>NTLM v2</b> was used, not Kerberos.</li><li>A session <code>0x5A3F21C</code> exists that you can follow.</li></ul></div>
+<div class="side con"><h3>✘ It does NOT prove</h3><ul><li>That <b>Joy Okafor herself</b> did it. Proving identity is not the same as proving the person (or that she was <i>permitted</i> to).</li><li><b>How the credential was obtained</b>: typed, cached single sign-on, phished, or a stolen hash replayed.</li><li><b>Which program</b> on 10.20.4.37 made the connection.</li><li><b>What she did next</b>: files read, shares touched, processes started (needs 5140/5145, 4688 or Sysmon 1, 4672).</li><li>That the machine is really named WS-0147: NTLM lets the client choose that name.</li><li>That the password was guessed. A 4624 is a <i>success</i>, not a brute-force signal by itself.</li></ul></div>
+</div></div>
+
+<div class="card"><h2>Blind spot</h2>
+<div class="blind"><span class="tag">What this sensor could not see</span><p style="margin:6px 0 0">FS01 sits at the <b>destination</b>. It only sees what arrived at its door: the credential, the source IP, the protocol. It can't see <b>inside WS-0147</b> (who was logged on there, what process opened port 445, whether a hash was pulled from memory) or <b>inside the session</b> unless extra auditing is on.</p></div>
+<div class="fill"><span class="tag">Which logs fill the gap</span><ul style="margin:6px 0 0;padding-left:18px"><li><b>Source host</b>: Sysmon Event 3 (network connection → which process hit 10.20.1.15:445), 4648 (explicit credentials used), EDR process tree.</li><li><b>DC01</b>: 4776 (the DC validated an NTLM credential for j.okafor, with the workstation name), plus 4625/4771 failures before it.</li><li><b>FS01 after logon</b>: 4672 (special privileges = admin), 5140/5145 (share/file accessed, needs Object Access auditing), 4688 or Sysmon 1 (process created), 4634 (logoff, gives session length).</li><li><b>Network</b>: Zeek <code>smb_mapping.log</code> / <code>ntlm.log</code> or firewall logs for the same 10.20.4.37:51544 → :445 flow.</li></ul></div>
+</div>
+
+<div class="card"><h2>Sensor position</h2><div class="mermaid">flowchart LR
+  subgraph SRC["WS-0147 · 10.20.4.37 (source)"]
+    P["? process<br/>unknown to FS01"]
+  end
+  subgraph DST["FS01 · 10.20.1.15 (sensor)"]
+    SMB["SMB server :445"] --> LSA["LSASS"]
+    LSA --> LOG[("Security log<br/>4624 type 3 ✔")]
+  end
+  P -->|"SMB · NTLMv2 · j.okafor"| SMB
+  LSA -->|"NTLM pass-through"| DC["DC01<br/>4776 validates"]
+  classDef sensor stroke:#e6b84f,stroke-width:2px;
+  classDef blind stroke:#f43f5e,stroke-dasharray:5 4;
+  class LOG sensor
+  class P blind</div><p class="dim" style="margin:6px 0 0">Gold = the sensor that wrote this line. Red dashed = what it can't see. The DC holds a second, independent record (4776) of the same login.</p></div>
+
+<div class="card"><h2>Next pivot</h2><ol class="pivots"><li><b>Follow the session on FS01.</b> Pull every event carrying <code>0x5A3F21C</code>: 4672 (was it admin?), 5140/5145 (which shares/files), 4688 (did anything run?), 4634 (when did it end?).</li><li><b>Widen on the source.</b> Did 10.20.4.37 do NTLM type-3 logons to <i>other</i> servers in the same 10 minutes? One server = normal work. Many = possible lateral movement.</li><li><b>Go to the source host.</b> Look up 10.20.4.37 in DHCP/asset inventory, then that host's Sysmon 3 / EDR for the process that connected to 10.20.1.15:445, and the DC's 4776 for the same minute.</li></ol>
+<div class="kqlbar"><span class="tag">KQL example</span><button onclick="navigator.clipboard.writeText(document.getElementById('kql').innerText);this.textContent='Copied ✓'">Copy KQL</button></div>
+<pre class="kql" id="kql">// Microsoft Sentinel · SecurityEvent (example values)
+// 1) Everything in this logon session on FS01
+SecurityEvent
+| where TimeGenerated between (datetime(2026-10-21 14:30) .. datetime(2026-10-21 16:30))
+| where Computer == "FS01.corp.example.local"
+| where TargetLogonId =~ "0x5a3f21c" or SubjectLogonId =~ "0x5a3f21c"
+| project TimeGenerated, EventID, Activity, ShareName, NewProcessName, PrivilegeList
+| order by TimeGenerated asc
+
+// 2) Fan-out from the same source IP
+SecurityEvent
+| where TimeGenerated between (datetime(2026-10-21 14:20) .. datetime(2026-10-21 14:45))
+| where EventID == 4624 and LogonType == 3 and AuthenticationPackageName == "NTLM"
+| where IpAddress == "10.20.4.37"
+| summarize Hosts = dcount(Computer), HostList = make_set(Computer), Accounts = make_set(TargetUserName)</pre></div>
+
+<div class="card"><h2>Normal vs suspicious · same line</h2>
+<div class="seg"><button class="n on" id="bn" onclick="ctx('n')">Normal context</button><button class="s" id="bs" onclick="ctx('s')">Suspicious context</button></div>
+<div id="ctx"></div></div>
+
+<div class="card"><h2>Self-check</h2><div id="quiz"></div></div>
+<div class="card"><h2>Sources</h2><ul style="margin:0;padding-left:18px">
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624">Microsoft: 4624(S) An account was successfully logged on (field meanings, logon types, KeyLength guidance)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672">Microsoft: 4672(S) Special privileges assigned to new logon</a></li>
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5140">Microsoft: 5140(S, F) A network share object was accessed</a></li>
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4776">Microsoft: 4776(S, F) The computer attempted to validate the credentials for an account</a></li>
+<li><a href="https://attack.mitre.org/techniques/T1021/002/">MITRE ATT&amp;CK T1021.002: SMB/Windows Admin Shares</a> · <a href="https://attack.mitre.org/techniques/T1550/002/">T1550.002: Pass the Hash</a> · <a href="https://attack.mitre.org/techniques/T1078/">T1078: Valid Accounts</a></li>
+<li><a href="https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/account_management/win_security_pass_the_hash_2.yml">SigmaHQ: Pass the Hash Activity 2 (NULL SID + type 3 + NtLmSsp + KeyLength 0)</a></li>
+</ul></div>
+</main>
+<script>
+const RAW="2026-10-21T14:32:07.512Z  Computer=FS01.corp.example.local  Channel=Security  Provider=Microsoft-Windows-Security-Auditing  EventID=4624  SubjectUserSid=S-1-0-0  SubjectUserName=-  SubjectDomainName=-  SubjectLogonId=0x0  TargetUserSid=S-1-5-21-3623811015-3361044348-30300820-1107  TargetUserName=j.okafor  TargetDomainName=CORP  TargetLogonId=0x5A3F21C  LogonType=3  LogonProcessName=NtLmSsp  AuthenticationPackageName=NTLM  WorkstationName=WS-0147  LogonGuid={00000000-0000-0000-0000-000000000000}  TransmittedServices=-  LmPackageName=NTLM V2  KeyLength=128  ProcessId=0x0  ProcessName=-  IpAddress=10.20.4.37  IpPort=51544  ImpersonationLevel=%%1833  ElevatedToken=%%1843";
+const FIELDS=[{"k": "EventID", "v": "4624", "kind": "", "meaning": "<b>An account was successfully logged on.<\/b> Written by the Security log of the computer that was accessed, where the logon session was created.", "why": "It is a <i>destination-side<\/i> record: FS01 is telling you someone logged on <i>to it<\/i>. The failed version is 4625."}, {"k": "Computer", "v": "FS01.corp.example.local", "kind": "", "meaning": "The host that wrote the event, i.e. the sensor.", "why": "This is the <b>destination<\/b>. Beginners often read it as the source. The source is in IpAddress / WorkstationName."}, {"k": "SubjectUserSid", "v": "S-1-0-0", "kind": "", "meaning": "The account that reported or requested the logon. <code>S-1-0-0<\/code> is the NULL SID: no local account asked for this logon.", "why": "Normal for a network logon: the request came over the wire, not from a process on FS01. (The community Sigma pass-the-hash rule keys on NULL SID + type 3 + NtLmSsp + KeyLength 0.)"}, {"k": "TargetUserName", "v": "j.okafor", "kind": "clue", "meaning": "The account the new logon session was created for (\"New Logon > Account Name\").", "why": "This is the <b>identity<\/b>, not the person. It proves the credential for j.okafor was presented, not that Joy Okafor was at a keyboard."}, {"k": "TargetDomainName", "v": "CORP", "kind": "", "meaning": "Domain (or computer name for local accounts) of the target account.", "why": "CORP = a domain account, so the DC was involved in validating it. If this showed the host name, it would be a local account."}, {"k": "TargetUserSid", "v": "S-1-5-21-…-1107", "tok": "TargetUserSid=S-1-5-21-3623811015-3361044348-30300820-1107", "kind": "pivot", "meaning": "The SID of the account logged on. SIDs are never reused.", "why": "Pivot on the SID rather than the name: names can be renamed, SIDs can't. RID 1107 = an ordinary user (500 would be the built-in Administrator)."}, {"k": "TargetLogonId", "v": "0x5A3F21C", "kind": "pivot", "meaning": "Hex ID of the new logon session on FS01.", "why": "<b>The most useful pivot.<\/b> Every later event in this session on FS01 (4672 privileges, 5140 share access, 4688 process creation, 4634 logoff) carries this same ID."}, {"k": "LogonType", "v": "3", "kind": "clue", "meaning": "<b>Network<\/b>: a user or computer logged on to this computer from the network (SMB share, RPC, WMI, PsExec-style tools…).", "why": "Type 3 means no desktop session: no one 'sat at' FS01. Compare 2 = interactive, 10 = RDP."}, {"k": "LogonProcessName", "v": "NtLmSsp", "kind": "clue", "meaning": "The trusted logon process that handled it: the NTLM security support provider.", "why": "Together with the auth package, confirms NTLM was the protocol used."}, {"k": "AuthenticationPackageName", "v": "NTLM", "kind": "clue", "meaning": "The authentication package used. Negotiate picks <b>Kerberos unless it can't be used<\/b>, then falls back to NTLM.", "why": "In a healthy domain, NTLM on a domain account is a <b>clue to explain<\/b>: the share was reached by IP address (no matching SPN for Kerberos by default), an SPN is missing, the client isn't domain-joined, or a tool forced NTLM (pass-the-hash works over NTLM)."}, {"k": "LmPackageName", "v": "NTLM V2", "kind": "", "meaning": "NTLM sub-version (only filled when the package is NTLM): NTLM V1, NTLM V2 or LM.", "why": "V2 is the expected one. V1 or LM would be a weak-crypto finding by itself."}, {"k": "WorkstationName", "v": "WS-0147", "kind": "clue", "meaning": "Machine name from which the logon attempt was performed.", "why": "With NTLM this name is <b>supplied by the client<\/b> in the handshake. Attack tools can send any name (or none), so trust IpAddress plus DHCP/asset data over this field."}, {"k": "IpAddress", "v": "10.20.4.37", "kind": "pivot", "meaning": "Source network address of the machine that logged on.", "why": "Pivot to DHCP/asset inventory (whose laptop is this?), then to that host's own logs (Sysmon 3, 4648) to see which process made the connection."}, {"k": "IpPort", "v": "51544", "kind": "", "meaning": "Source port used on the remote machine.", "why": "An ephemeral client port. Mostly useful to join with firewall/Zeek records of the same connection (10.20.4.37:51544 → FS01:445)."}, {"k": "LogonGuid", "v": "{00000000-…}", "tok": "LogonGuid={00000000-0000-0000-0000-000000000000}", "kind": "", "meaning": "GUID that links this logon to Kerberos events such as 4769 on the DC. All zeroes = not captured.", "why": "Zeroes are expected here: there is no Kerberos ticket to link to, because this was NTLM."}, {"k": "KeyLength", "v": "128", "kind": "clue", "meaning": "Length of the NTLM session security key. 0 if Kerberos was used.", "why": "Microsoft says to flag NTLM logons where KeyLength isn't 128. The Sigma pass-the-hash heuristic looks for 0. 128 is normal, but it does <b>not<\/b> rule out stolen credentials."}, {"k": "ProcessName", "v": "-", "kind": "", "meaning": "Local process that attempted the logon. Empty for remote network logons.", "why": "The 4624 can't tell you which program on WS-0147 started the connection. That's on the <i>source<\/i> host."}, {"k": "ElevatedToken", "v": "%%1843", "kind": "", "meaning": "%%1843 = No; %%1842 = Yes (session has administrator privileges).", "why": "No elevated token. If this were an admin you'd also expect a 4672 with the same logon ID."}];
+const CTX={"n": {"title": "Reads as: ordinary file-share access", "setup": "Same line. Here's what the surrounding evidence says:", "facts": ["DHCP/asset inventory: 10.20.4.37 = WS-0147, assigned to j.okafor (Finance).", "Her login script maps <code>\\\\10.20.1.15\\Finance<\/code> <b>by IP<\/b>. That explains NTLM: there's no Kerberos SPN for an IP address by default.", "Within the same session: one 5140 for <code>\\\\*\\Finance<\/code>, no 4672 (not admin), 4634 logoff 3 hours later.", "10.20.4.37 made no other NTLM type-3 logons that hour. The DC shows a single matching 4776 success."], "verdict": "Benign: expected user, expected host, expected share. Fix the IP-based mapping so Kerberos is used, then move on."}, "s": {"title": "Reads as: possible lateral movement (T1021.002 / T1550.002)", "setup": "The exact same line, different surroundings:", "facts": ["Asset inventory: 10.20.4.37 belongs to a <b>reception kiosk<\/b>, not WS-0147. The client-supplied workstation name doesn't match.", "j.okafor is on annual leave. Her last interactive logon was 9 days ago.", "In the same 10 minutes, 10.20.4.37 made NTLM type-3 logons to <b>11 other servers<\/b> as j.okafor.", "On FS01, session 0x5A3F21C touches <code>\\\\*\\ADMIN$<\/code> (5140), then a 7045 service install appears. That's a PsExec-style pattern."], "verdict": "Suspicious: treat the credential as compromised. Isolate 10.20.4.37, reset j.okafor, and hunt for where her hash or password was taken."}};
+const QUIZ=[{"q": "Does this line prove j.okafor's password was guessed?", "a": "<b>No.<\/b> 4624 is a <i>success<\/i>. It says a working credential was presented, not how it was obtained. To argue guessing you'd need a run of 4625 / 4771 / 4776 failures before it. A stolen hash (pass-the-hash) would also produce a successful NTLM logon with no failures at all."}, {"q": "Can you tell from this line which files she opened or what she ran on FS01?", "a": "<b>No.<\/b> The line only marks the start of a session. Pivot on <code>TargetLogonId 0x5A3F21C<\/code> to 5140/5145 (share/file access, if Object Access auditing is enabled), 4688 or Sysmon 1 (processes), and 4672 (admin privileges)."}, {"q": "Why is NTLM instead of Kerberos a clue, and what's the first <i>innocent<\/i> explanation to check?", "a": "In a domain, Negotiate prefers Kerberos, so NTLM means Kerberos couldn't be used. The most common innocent reason is that the share was reached by <b>IP address<\/b> (Kerberos needs a service principal name that matches a host name), or the SPN is missing. Only once that's ruled out should you lean towards forced NTLM / pass-the-hash."}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function showRaw(tok){const r=document.getElementById('raw');if(!tok){r.innerHTML=esc(RAW);return}
+ const i=RAW.indexOf(tok);r.innerHTML=i<0?esc(RAW):esc(RAW.slice(0,i))+'<mark>'+esc(tok)+'</mark>'+esc(RAW.slice(i+tok.length))}
+function pick(i){const f=FIELDS[i];document.querySelectorAll('.fchip').forEach((c,j)=>c.classList.toggle('on',j===i));
+ document.getElementById('fpanel').innerHTML=`<div class="fk">${esc(f.k)}</div><div class="fv">${esc(f.v)}</div><dl><dt>Meaning</dt><dd>${f.meaning}</dd><dt>Why it matters</dt><dd>${f.why}</dd></dl>`;
+ showRaw(f.tok||(f.k+'='+f.v))}
+document.getElementById('fields').innerHTML=FIELDS.map((f,i)=>`<button class="fchip ${f.kind||''}" onclick="pick(${i})"><b>${esc(f.k)}</b> ${esc(f.v.length>22?f.v.slice(0,20)+'…':f.v)}</button>`).join('');
+function ctx(m){document.getElementById('bn').classList.toggle('on',m==='n');document.getElementById('bs').classList.toggle('on',m==='s');
+ const c=CTX[m];document.getElementById('ctx').innerHTML=`<div class="ctx ${m}"><h3>${c.title}</h3><div class="dim">${c.setup}</div><ul>${c.facts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="verdict">${c.verdict}</div></div>`}
+document.getElementById('quiz').innerHTML=QUIZ.map((q,i)=>`<div class="q" id="q${i}"><div class="qq"><span>${q.q}</span><button onclick="const e=document.getElementById('q${i}');e.classList.toggle('open');this.textContent=e.classList.contains('open')?'Hide':'Reveal'">Reveal</button></div><div class="qa">${q.a}</div></div>`).join('');
+showRaw();pick(0);ctx('n');
+mermaid.initialize({startOnLoad:true,theme:'base',fontFamily:'Inter, sans-serif',themeVariables:{
+ background:'transparent',primaryColor:'#16161a',primaryBorderColor:'#3a3a44',primaryTextColor:'#e8e8ec',lineColor:'#e6b84f',
+ clusterBkg:'#0c0c0f',clusterBorder:'#3a3a44',edgeLabelBackground:'#111114',
+ actorBkg:'#16161a',actorBorder:'#3a3a44',actorTextColor:'#e8e8ec',actorLineColor:'#3a3a44',
+ signalColor:'#e6b84f',signalTextColor:'#e8e8ec',noteBkgColor:'#e6b84f1f',noteBorderColor:'#e6b84f66',noteTextColor:'#e8e8ec',
+ fontSize:'15px'}});
+</script>
+</body></html>

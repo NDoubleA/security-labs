@@ -1,0 +1,60 @@
+title: Suspicious PowerShell Process Creation
+id: 85b0b087-edee-4040-a15d-8b090bc1f4bb
+status: test
+description: Detects suspicious PowerShell command line flags commonly used in malware, download cradles, and obfuscated payload execution (T1059.001).
+author: Nigel Amoah
+date: 2026-10-24
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_encoded:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -encodedcommand '
+      - ' -e '
+      - ' -ec '
+      - ' -en '
+  selection_hidden:
+    CommandLine|contains:
+      - ' -w hidden'
+      - ' -windowstyle hidden'
+      - ' -w 1'
+      - ' -win 1'
+      - ' -window hidden'
+  selection_cradle:
+    CommandLine|contains:
+      - 'downloadstring('
+      - 'downloadfile('
+      - 'invoke-webrequest'
+      - 'iwr '
+      - 'irm '
+      - 'iex('
+      - 'iex ('
+      - 'invoke-expression'
+      - 'net.webclient'
+  selection_bypass:
+    CommandLine|contains:
+      - ' -ep bypass'
+      - ' -executionpolicy bypass'
+      - ' -exec bypass'
+      - ' -nop'
+      - ' -noprofile'
+  filter_ccm:
+    ParentImage|endswith: '\CcmExec.exe'
+    CommandLine|contains: 'C:\Windows\CCM\ScriptHost.ps1'
+  condition: selection_img and ((selection_encoded) or (selection_hidden and (selection_bypass or selection_cradle))) and not filter_ccm
+falsepositives:
+  - Legitimate administrative automation scripts that hide console windows
+  - Endpoint management agents running encoded support scripts (tune via ParentImage and specific script path)
+level: high
