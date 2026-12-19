@@ -11,9 +11,9 @@ Hands-on blue-team detection engineering, Windows endpoint telemetry analysis, a
 
 | Lab / Case | MITRE ATT&CK | Telemetry & Stack | Artifacts |
 | :--- | :--- | :--- | :--- |
-| **Windows Password Spray Detection** | `T1110.003` (Brute Force: Password Spraying) | Windows 11 · Sysmon · Event IDs `4625`, `4648`, `4624` · Sigma · Wazuh | [Live Report ↗](https://ndoublea.github.io/security-labs/Detections/2026-10-24-t1110.003-password-spray.html) · [Source](Detections/2026-10-24-t1110.003-password-spray.html) |
-| **Suspicious PowerShell Execution** | `T1059.001` (Command & Scripting Interpreter: PowerShell) | Windows Event Logs · Sysmon · Custom Detection Rules | [Live Report ↗](https://ndoublea.github.io/security-labs/Detections/2026-10-24-t1059.001-suspicious-powershell.html) · [Source](Detections/2026-10-24-t1059.001-suspicious-powershell.html) |
-| **Windows Network Logon Forensics** | Lateral Movement / Auth Triage | Event ID `4624` (Logon Type 3) Evidence Breakdown | [Live Report ↗](https://ndoublea.github.io/security-labs/Evidence/2026-10-24-windows-4624-type3-logon.html) · [Source](Evidence/2026-10-24-windows-4624-type3-logon.html) |
+| **Windows Password Spray Detection** | `T1110.003` (Brute Force: Password Spraying) | Windows 11 · Sysmon · Event IDs `4625`, `4648`, `4624` · Sigma · Wazuh | [Report](https://ndoublea.github.io/security-labs/Detections/2026-10-24-t1110.003-password-spray.html) · [RAW](Detections/2026-10-24-t1110.003-password-spray.html) |
+| **Suspicious PowerShell Execution** | `T1059.001` (Command & Scripting Interpreter: PowerShell) | Windows Event Logs · Sysmon · Custom Detection Rules | [Report](https://ndoublea.github.io/security-labs/Detections/2026-10-24-t1059.001-suspicious-powershell.html) · [RAW](Detections/2026-10-24-t1059.001-suspicious-powershell.html) |
+| **Windows Network Logon Forensics** | Lateral Movement / Auth Triage | Event ID `4624` (Logon Type 3) Evidence Breakdown | [Report](https://ndoublea.github.io/security-labs/Evidence/2026-10-24-windows-4624-type3-logon.html) · [RAW](Evidence/2026-10-24-windows-4624-type3-logon.html) |
 | **Custom Detection Rules** | Multi-Technique | Wazuh & Sigma Rule Definitions | [`Detections/rules/`](Detections/rules/) |
 
 ---
