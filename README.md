@@ -1,6 +1,7 @@
 # Security Engineering & Detection Labs
 
 **Author:** Nigel Amoah · CompTIA CySA+ · Security+ · Microsoft Azure Fundamentals (AZ-900) · SC Eligible (London, UK)  
+**Production AppSec:** Lead Security & Full-Stack Engineer — *Hire Your Tradesmen Ltd* (56 PostgreSQL RLS migrations, RBAC, Stripe webhook verification, GitHub Actions Semgrep/Trivy/Gitleaks)  
 **Related Tooling:** [LogSense (Python Log/Email Triage + `forge-guard` CI/CD)](https://github.com/NDoubleA/LogSense)
 
 Hands-on blue-team detection engineering, Windows endpoint telemetry analysis, and custom Sigma/Wazuh rules mapped to **MITRE ATT&CK**.
